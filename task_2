@@ -1,0 +1,105 @@
+1.Create a table with columns name, age, marks
+  CREATE TABLE students (
+       name VARCHAR(50),
+       age INT,
+       marks INT
+  );
+#output:
++--------+--------------+
+| Field  | Type         |
++--------+--------------+
+| name   | varchar(50)  |
+| age    | int          |
+| marks  | int          |
++--------+--------------+
+
+2.Add new columns
+#Add a new column at last (email)
+   ALTER TABLE students
+   ADD email VARCHAR(100);
+#output:
++--------+---------------+
+| Field  | Type          |
++--------+---------------+
+| name   | varchar(50)   |
+| age    | int           |
+| marks  | int           |
+| email  | varchar(100)  |
++--------+---------------+
+
+#Add a new column in the middle (lastname)
+    ALTER TABLE students
+    ADD lastname VARCHAR(50) AFTER name;
+#output:
++----------+--------------+
+| Field    | Type         |
++----------+--------------+
+| name     | varchar(50)  |
+| lastname | varchar(50)  |
+| age      | int          |
+| marks    | int          |
+| email    | varchar(100) |
++----------+--------------+
+
+#Add a new column at first (sno)
+    ALTER TABLE students
+    ADD sno INT FIRST;
+#output:
++----------+--------------+
+| Field    | Type         |
++----------+--------------+
+| sno      | int          |
+| name     | varchar(50)  |
+| lastname | varchar(50)  |
+| age      | int          |
+| marks    | int          |
+| email    | varchar(100) |
++----------+--------------+
+
+3.Rename column name to firstname
+   ALTER TABLE students
+   CHANGE name firstname VARCHAR(50);
+#output:
++-------------+--------------+
+| Field       | Type         |
++-------------+--------------+
+| sno         | int          |
+| firstname   | varchar(50)  |
+| lastname    | varchar(50)  |
+| age         | int          |
+| marks       | int          |
+| email       | varchar(100) |
++-------------+--------------+
+4.Delete the age column
+   ALTER TABLE students
+   DROP COLUMN age;
+#output:
++-------------+--------------+
+| Field       | Type         |
++-------------+--------------+
+| sno         | int          |
+| firstname   | varchar(50)  |
+| lastname    | varchar(50)  |
+| marks       | int          |
+| email       | varchar(100) |
++-------------+--------------+
+5.Change datatype of marks to CHAR
+   ALTER TABLE students
+   MODIFY marks CHAR(5);
+#output:
++-------------+--------------+
+| Field       | Type         |
++-------------+--------------+
+| sno         | int          |
+| firstname   | varchar(50)  |
+| lastname    | varchar(50)  |
+| marks       | char(5)      |
+| email       | varchar(100) |
++-------------+--------------+
+6.Rename the table
+   RENAME TABLE students TO student_info;
+#output:
+Query OK, 0 rows affected
+
+
+
